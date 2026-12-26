@@ -1,0 +1,29 @@
+{
+  "lcos_usd_per_mwh": [
+    ["Pumped Hydro", 118, "baseline"],
+    ["4-hr LFP Battery", 132, "subject"],
+    ["Compressed Air", 148, "baseline"],
+    ["Iron-Air (100 hr)", 164, "context"],
+    ["Green H2 Turbine", 245, "neutral"]
+  ],
+  "pack_cost_years": ["2020", "2022", "2024", "2026", "2028", "2030"],
+  "pack_cost_curves": [
+    ["LFP Utility Pack", [158, 146, 112, 88, 72, 61], "subject", 3.0],
+    ["NMC Grid Pack", [185, 174, 145, 126, 114, 105], "baseline", 1.8],
+    ["Sodium-Ion", [210, 188, 152, 118, 92, 74], "verified", 1.8],
+    ["Flow Vanadium", [240, 228, 215, 198, 184, 172], "grey", 1.6]
+  ],
+  "curtailment_overlap_pct": 63.0,
+  "regional_corr_labels": ["ERCOT", "CAISO", "SPP", "MISO", "PJM"],
+  "regional_corr_values": [
+    [1.00, 0.78, 0.84, 0.76, 0.71],
+    [0.78, 1.00, 0.74, 0.72, 0.70],
+    [0.84, 0.74, 1.00, 0.82, 0.75],
+    [0.76, 0.72, 0.82, 1.00, 0.81],
+    [0.71, 0.70, 0.75, 0.81, 1.00]
+  ],
+  "curtailment_waffle": {
+    "curtailed_hours": 37,
+    "total_sample": 200
+  }
+}

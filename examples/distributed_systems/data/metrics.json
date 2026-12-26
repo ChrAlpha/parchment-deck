@@ -1,0 +1,19 @@
+{
+  "protocols_scatter": [
+    ["Raft (Leader)", 180, 96, "baseline", false],
+    ["Lease-Read Raft", 42, 95, "subject", true],
+    ["EPaxos", 28, 88, "context", false],
+    ["Chain Replication", 95, 92, "grey", false],
+    ["2PC Global", 620, 99, "grey", false]
+  ],
+  "lease_slope": [
+    ["同城三机房", 68, 19, "subject", 0.0],
+    ["跨省两地三中心", 84, 34, "baseline", 0.0],
+    ["跨洲部署", 95, 58, "in_progress", 0.0]
+  ],
+  "write_ratio_pct": {
+    "local_quorum": 0.72,
+    "wan_sync": 0.20,
+    "tail_retry": 0.08
+  }
+}

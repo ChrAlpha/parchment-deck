@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "parchment-deck"
+version = "0.1.0"
+description = "Editorial warm-parchment slide engine: dual-target PDF + native editable PPTX with embedded fonts, deterministic layout linting, composable archetypes, and cross-agent authoring kit."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "fonttools>=4.55,<5",
+    "matplotlib>=3.9,<4",
+    "numpy>=2.1,<3",
+    "pillow>=10.4,<13",
+    "python-pptx>=1.0,<2",
+]
+
+[project.scripts]
+parchment-deck = "parchment_deck.cli:main"
+pdeck = "parchment_deck.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+    "ruff>=0.8,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/parchment_deck"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
